@@ -15,7 +15,7 @@
    - 런타임 데이터 영역(Runtime Data area), 즉 **JVM의 메모리에 올림**
 
    - **로딩 -> 링크 -> 초기화**의 순서로 진행
-<br>
+
 
 #### 로딩(loading)
 
@@ -38,7 +38,7 @@
 
    - *Application ClassLoader*
  : 개발자들이 자바 코드로 짠 클래스 파일들을 JVM 에 탑재
-<br>
+
 
 #### 링크(linking)
 
@@ -55,13 +55,13 @@ class 파일 형식이 자바 언어 명세(Java Language Specification) 및 JVM
    - *Resolve(분석)*
  : 클래스의 상수 풀 내 모든 심볼릭 레퍼런스를 다이렉트 레퍼런스로 변경<br>
   -> 참조변수를 heap에 저장된 인스턴스와 연결하는 과정
-<br>
+
 
 #### 초기화(initialization)
 
 > static으로 선언된 변수와 메소드에 메모리를 할당해 초기값을 채우는 과정
 
-<br><br>
+<br>
 
 **# 클래스 로더를 알아야 하는 이유**
 
@@ -71,3 +71,55 @@ class 파일 형식이 자바 언어 명세(Java Language Specification) 및 JVM
   -> 클래스를 변경했을 때 변경된 클래스가 적용되게 하려면? <br>
   -> **User Defined Class Loader**가 필요하다.
 
+<br>
+
+### 메모리 (Memory)
+
+**Method area (메소드 영역)**
+> 클래스 수준의 정보(클래스 이름, 부모 클래스 이름, 메소드, 변수)를 저장하는 영역
+- Class 영역, Static 영역이라고도 함
+- Type 정보 (클래스, 인터페이스, Enum), 클래스 변수(static 변수), FQCN (Fully Qualified Class Name)을 저장
+> FQCN (Fully Qualified Class Name) : 클래스가 속한 패키지명을 모두 포함한 이름
+    ex) java.lang.String
+
+**Stack area (스택 영역)**
+> 메소드 내에서 정의하는 기본 자료형에 해당되는 지역변수(매개 변수 포함)의 데이터의 값이 저장되는 영역
+- 메소드가 호출될 때 메모리에 할당되고 종료되면 메모리가 해제
+
+**Heap area (힙 영역)**
+> 인스턴스를 저장 및 공유하는 영역
+- new 키워드로 생성된 객체와 배열이 생성되는 영역
+
+**PC(Program Counter) Register (PC 레지스터)**
+> Thread가 생성될 때 마다 생기는 영역
+- 으로 Thread가 어떠한 명령을 실행하게 될지에 대한 부분을 기록.
+- JVM은 *CPU에 직접 Instruction을 수행하지 않고 Stack에서 Operand를 뽑아내어 이를 별도의 메모리 공간(PC Registers)에 저장*하는 방식
+
+**Native Method Stack (네이티브 메소드 스택)**
+> 네이티브 메소드를 호출하는 코드를 수행하기 위한 스택
+- 네이티브 메소드 (Native Method) : C, C++로 구현되어있는 메소드
+- JNI(Java Native Interface)를 통해 Native Method Library를 사용
+
+**JNI(Java Native Interface)**
+> Java 어플리케이션에서 C, C++ 등 언어로 작성된 함수를 사용할 수 있는 인터페이스
+- Native 키워드를 사용해 메소드를 호출
+```java
+   public static native Thread currentThread();
+```
+<br>
+
+### Execution Engine (실행 엔진)
+
+#### Interpreter (인터프리터)
+> Bytecode를 기계가 이해할 수 있도록 Native Code로 변환<br>
+> Native Code : OS에 의해 직접적으로 컴파일 되는 코드
+
+- Bytecode 한 줄마다 컴파일을 하여 Native로 변환
+- 중복되는 ByteCode들에 대해서도 매번 컴파일을 하게 되면 비효율적이며 Running Time도 길어짐
+- 이러한 **중복되는 Byte Code에 대해서는 JIT 컴파일러를 사용**
+
+
+#### JIT(Just In time) Compiler (JIT 컴파일러)
+> 반복되는 코드를 모두 Native Code로 변환하는 컴파일러
+
+- 반복된 Byte Code는 Native Code로 바뀌어 있기 때문에 Interpreter가 바로 사용할 수 있게 됨
