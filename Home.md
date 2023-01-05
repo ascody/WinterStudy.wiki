@@ -1,3 +1,4 @@
+![](https://goodgid.github.io/assets/img/java/Java-JVM_1.png)
 <h2>자바 컴파일과정</h2>
 
 ### 컴파일 (Compile)
@@ -123,3 +124,10 @@ class 파일 형식이 자바 언어 명세(Java Language Specification) 및 JVM
 > 반복되는 코드를 모두 Native Code로 변환하는 컴파일러
 
 - 반복된 Byte Code는 Native Code로 바뀌어 있기 때문에 Interpreter가 바로 사용할 수 있게 됨
+- 컴파일 임계치가 일정 횟수에 도달한 코드는 바이트 코드가 실행되는 과정에서 기계어로 변환
+> 컴파일 임계치 : **method entry counter**(JVM 내에 있는 메소드가 호출된 횟수) + **back-edge loop counter**(메소드가 루프를 빠져나오기까지 회전한 횟수)
+
+#### Garbage Collection (가비지 컬렉션)
+> 동적으로 할당했던 메모리 영역 중 필요 없게 된 메모리 영역을 주기적으로 삭제하는 프로세스
+
+- Heap 영역의 더 이상 참조되지 않는 객체를 정리
