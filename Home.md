@@ -14,12 +14,35 @@ double d = 12; // 묵시적 형변환
 ```
 
 ### 참조변수에서의 형변환
-> 사용할 수 있는 멤버의 갯수를 조절
+> 사용할 수 있는 **멤버의 갯수를 조절**
 
 ### 업캐스팅(UpCasting)
 > 자식 클래스가 부모 클래스 타입으로 캐스팅 되는 것
 
+- 업캐스팅은 캐스팅 연산자 괄호를 생략할 수 있다
+
+- 부모 클래스로 캐스팅 된다는 것은 멤버의 갯수 감소를 의미<br>
+
+  -> 자식 클래스만 갖고 있는 필드와 메소드는 **사용할 수 없음**
+
+- 오버라이딩한 메서드가 있을 경우, 부모 클래스의 메서드가 아닌 **오버라이딩 된 메서드**가 실행
+
+#### 업캐스팅을 사용하는 이유
+
+> **공통적으로 할 수 있는 부분을 만들어 간단하게 다루기 위해서**
+
+- 상속 관계에서 상속 받은 서브 클래스가 몇 개이든 하나의 인스턴스로 묶어 관리할 수 있음
+```Java
+  // Shape 의 자식 클래스 Triangle, Rectangle, Circle를 Shape로 묶어 관리
+  Shape[] s = new Shape[3];
+  s[0] = new Triangle();
+  s[0] = new Rectangle();
+  s[0] = new Circle();
+```
+
 ### 다운캐스팅(DownCasting)
 > 부모 클래스가 자식 클래스 타입으로 캐스팅 되는 것
 
-### 참조
+> **참조**<br>
+> [[JAVA] ☕ 업캐스팅 & 다운캐스팅 - 완벽 이해하기](https://inpa.tistory.com/entry/JAVA-%E2%98%95-%EC%97%85%EC%BA%90%EC%8A%A4%ED%8C%85-%EB%8B%A4%EC%9A%B4%EC%BA%90%EC%8A%A4%ED%8C%85-%ED%95%9C%EB%B0%A9-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0#%EC%97%85%EC%BA%90%EC%8A%A4%ED%8C%85(UpCasting))<br>
+> [[Java] 업캐스팅과 다운캐스팅](https://velog.io/@smallcherry/Java-UpCastingAndDownCasting)
