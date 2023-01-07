@@ -36,8 +36,8 @@ double d = 12; // 묵시적 형변환
   // Shape 의 자식 클래스 Triangle, Rectangle, Circle를 Shape로 묶어 관리
   Shape[] s = new Shape[3];
   s[0] = new Triangle();
-  s[0] = new Rectangle();
-  s[0] = new Circle();
+  s[1] = new Rectangle();
+  s[2] = new Circle();
 ```
 
 ### 다운캐스팅(DownCasting)
