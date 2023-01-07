@@ -1,33 +1,23 @@
-<h2>String, StringBuffer, StringBuilder</h2>
+## Casting
 
-| 분류   | String    | StringBuffer                    | StringBuilder        |
-| ------ | --------- | ------------------------------- | -------------------- |
-|&nbsp;&nbsp;변경| Immutable | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mutable|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mutable    |
-| 동기화 |           | Synchronized 가능 (Thread-safe) | Synchronized 불가능. |
+<img src = "https://www.scaler.com/topics/images/upcasting-and-downcasting-in-java-thumbnail.webp" width="30%" height="30%">
 
-> 참고 : (https://ifuwanna.tistory.com/221)[https://ifuwanna.tistory.com/221]
+### 캐스팅(Casting)이란
+> **하나의 데이터 타입을 다른 타입으로 바꾸는 것**
 
-### String vs StringBuffer / StringBuilder
+- 대입 연산자 `=` 에서 변수 와 값 서로 양쪽의 타입이 일치하지 않으면 할당이 불가능
+- 그래서 다음과 같이 강제적으로 타입을 지정할 수 있음
 
-![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F99948B355E2F13350F)
-![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F9923A9505E2F133608)
+```c
+int i = (int)10.233; // 명시적 형변환
+double d = 12; // 묵시적 형변환
+```
 
- - **차이점은 불변성**
- - 문자열 연산시 새로 객체를 만드는 Overhead 발생
- - 문자열 변경 시 기존 문자열은 Garbage Collector로 제거되어야 함
- - String은 문자열 추가,수정,삭제 등의 연산이 빈번하게 발생하는 환경에서 비효율적
- - StringBuffer, StringBuilder는 동일 객체 내에서 문자열 변경
+### 참조변수에서의 형변환
+> 사용할 수 있는 멤버의 갯수를 조절
 
-### StringBuffer vs StringBuilder
+### 업캐스팅(UpCasting)
+> 자식 클래스가 부모 클래스 타입으로 캐스팅 되는 것
 
- - **차이점은 동기화의 유무**
- - **StringBuffer**는 동기화 키워드를 지원하여 **멀티쓰레드** 환경에서 안전
- - **StringBuilder**는 동기화를 지원하지 않지만 **단일쓰레드**에서의 성능은 StringBuffer 보다 뛰어남
-
-### 정리
-
-**String** : 문자열 연산이 적고 조회가 많은 멀티쓰레드 환경
-
-**StringBuffer** : 문자열 연산이 많은 멀티쓰레드 환경
-
-**StringBuilder** : 문자열 연산이 많은 단일쓰레드 환경이거나 동기화를 고려하지 않아도 되는 경우  
+### 다운캐스팅(DownCasting)
+> 부모 클래스가 자식 클래스 타입으로 캐스팅 되는 것
