@@ -1,6 +1,6 @@
 ## Casting
 
-<img src = "https://www.scaler.com/topics/images/upcasting-and-downcasting-in-java-thumbnail.webp" width="30%" height="30%">
+<img src = "https://www.scaler.com/topics/images/upcasting-and-downcasting-in-java-thumbnail.webp" width="35%" height="35%">
 
 ### 캐스팅(Casting)이란
 > **하나의 데이터 타입을 다른 타입으로 바꾸는 것**
