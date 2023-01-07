@@ -48,3 +48,6 @@ public class Wrapper_Ex {
 ![](https://github.com/ascody/WinterStudy/blob/main/Java/%EB%8F%99%EC%9D%BC%ED%83%80%EC%9E%85.png?raw=true)
 
 **-> 동일 타입 연산이 5배 가량 빠름**
+
+> **참조**<br>
+> [[Java] 래퍼 클래스(Wrapper Class)란 무엇인가? (박싱, 언박싱)](https://coding-factory.tistory.com/547)
