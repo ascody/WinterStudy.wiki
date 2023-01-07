@@ -9,4 +9,8 @@
 |char|Character|
 |int|Integer|
 |float|Float|
-|float|Float|
+|double|Double|
+|boolean|Boolean|
+|long|Long|
+|short|Short|
+
