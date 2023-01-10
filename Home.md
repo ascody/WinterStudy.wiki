@@ -96,3 +96,8 @@
 * Old 영역은 Young 영역보다 크며 Young 영역을 참조할 수도 있음
 
 * Major GC는 일반적으로 Minor GC보다 시간이 오래걸리며, 10배 이상의 시간을 사용
+
+> **참조**<br>
+> [tech-interview-for-developer](https://github.com/GimunLee/tech-refrigerator/blob/master/Language/JAVA/Garbage%20Collection.md#garbage-collection)<br>
+> [[Java] Garbage Collection(가비지 컬렉션)의 개념 및 동작 원리 (1/2)](https://mangkyu.tistory.com/118)<br>
+> [JVM의 Garbage Collection](https://www.holaxprogramming.com/2013/07/20/java-jvm-gc/)
