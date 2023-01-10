@@ -63,6 +63,8 @@
 
 #### Minor GC
 
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FCyho2%2FbtqURvZRql6%2F4a7u6mMGofkpuURKQz0RT1%2Fimg.png)
+
 > Young 영역에 대한 가비지 컬렉션
 
 - 1개의 Eden 영역과 2개의 Survivor 영역
@@ -83,5 +85,14 @@
 
 3. 이러한 과정을 반복하여 계속해서 살아남은 객체는 Old 영역으로 이동
 
-
 #### Major GC
+
+> Old 영역에 대한 가비지 컬렉션
+
+* Young 영역에서 오래 살아남은 객체는 Old 영역으로 Promotion
+
+* Major GC는 객체들이 계속 Promotion되어 Old 영역의 메모리가 부족해지면 발생
+
+* Old 영역은 Young 영역보다 크며 Young 영역을 참조할 수도 있음
+
+* Major GC는 일반적으로 Minor GC보다 시간이 오래걸리며, 10배 이상의 시간을 사용
