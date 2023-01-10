@@ -75,6 +75,7 @@
 ![](https://velog.velcdn.com/images%2Fvermonter%2Fpost%2F691e0ee8-50d3-4f25-9042-6fb4f0afdcba%2Fimage.png)
 > 왼쪽 자식 트리에는 자신보다 작은 값, 오른쪽은 자신보다 큰 값으로 정렬한 이진트리
 
+<br><br>
 
 > **참조**<br>
 > [대표적인 자료구조: 트리](https://www.fun-coding.org/Chapter10-tree.html#gsc.tab=0)<br>
