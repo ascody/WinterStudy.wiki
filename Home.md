@@ -1,106 +1,58 @@
-## Thread 활용
+## Java 고유 락 (Intrinsic Lock)
 
-#### 스레드
-> 하나의 작업단위
+### 락(Lock)
+> 멀티스레딩 환경에서 동기화를 진행하기 위한 기초적인 장치
 
-#### 멀티스레딩
-> 하나의 프로세스 안에 여러개의 스레드가 동시에 작업을 수행하는 것
+<br>
 
-#### 스레드 구현
-자바에서 스레드 구현 방법은 2가지가 있다.
+### 고유 락 (Intrinsic Lock)
 
-1. Runnable 인터페이스 구현
-```java
-public class MyThread implements Runnable {
-    @Override
-    public void run() {
-        // 수행 코드
-    }
-}
-```
+> Java의 모든 객체는 lock을 갖고 있어 이를 고유 락이라고 부름
 
-2. Thread 클래스 상속
+- 모니터 락(monitor lock) 혹은 그냥 모니터(monitor)라고도 함
+
+- Synchronized 블록은 Intrinsic Lock을 이용해서, Thread의 접근을 제어함.<br>
+   -> Synchronized 블록은 객체 단위로 Lock을 다룸
+
+### Thread-safe Case
+
+- 아래와 같은 연산은 서로 다른 쓰레드에서 동시에 변수에 접근 가능함
 
 ```java
-public class MyThread extends Thread {
-    @Override
-    public void run() {
-        // 수행 코드
+public class Counter {
+    private int count;
+ 
+    public int increase() {
+        return ++count;		// Thread-safe 하지 않은 연산
     }
 }
 ```
 
-#### 스레드 생성
-1. 인터페이스로 구현한 경우
-> 해당 클래스를 인스턴스화해서 Thread 생성자에 argument로 넘겨줘야 한다
-```Java
-public static void main(String[] args) {
-    Runnable r = new MyThread();
-    Thread t = new Thread(r, "mythread");
+- lock이라는 Object의 instance를 사용하여 스레드가 동시에 count 변수에 접근하지 못하도록 제어함
+
+```java
+ public class Counter {
+   private Object lock = new Object();
+   private int count;
+
+   public int increase() {
+     synchronized(lock) {
+       return ++count;
+     }
+   }
+ }
+```
+
+- synchronized 키워드를 붙여주는 것으로 대신할 수 있음
+
+```java
+public class Counter {
+  private int count;
+
+  public synchronized int increase() {
+    return ++count;
+  }
 }
 ```
 
-2. Thread 클래스를 상속받은 경우
-> 상속받은 클래스 자체를 스레드로 사용할 수 있다
-- Runnable 구현의 경우 Thread 클래스의 static 메소드인 currentThread()를 호출하여 현재 스레드에 대한 참조를 얻어와야만 호출이 가능하다.
-```Java
-public class ThreadTest implements Runnable {
-    public ThreadTest() {}
-    
-    public ThreadTest(String name){
-        Thread t = new Thread(this, name);
-        t.start();
-    }
-    
-    @Override
-    public void run() {
-        for(int i = 0; i <= 50; i++) {
-            System.out.print(i + ":" + Thread.currentThread().getName() + " ");
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-}
-```
-
-#### 스레드 실행
-
-> 스레드의 실행은 run() 호출이 아닌 start() 호출로 해야한다.
-- start() 함수가 새로운 콜스택을 생성하기 때문
-
-
-#### 동기화
->동기화는 시스템을 동시에 작동시키기 위해 여러 사건들을 조화시키는 것
-- 여러 스레드가 같은 프로세스 내의 자원을 공유하면서 작업할 때 서로의 작업이 다른 작업에 영향을 주기 때문에 필요함
-
-```Java
-//synchronized : 스레드의 동기화. 공유 자원에 lock
-public synchronized void saveMoney(int save){    // 입금
-    int m = money;
-    try{
-        Thread.sleep(2000);    // 지연시간 2초
-    } catch (Exception e){
-
-    }
-    money = m + save;
-    System.out.println("입금 처리");
-
-}
-
-public synchronized void minusMoney(int minus){    // 출금
-    int m = money;
-    try{
-        Thread.sleep(3000);    // 지연시간 3초
-    } catch (Exception e){
-
-    }
-    money = m - minus;
-    System.out.println("출금 완료");
-}
-```
-
-> **참조**<br>
-> &nbsp;&nbsp;[Java에서의 Thread](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5Bjava%5D%20Java%EC%97%90%EC%84%9C%EC%9D%98%20Thread.md)
+### 
