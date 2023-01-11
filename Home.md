@@ -44,3 +44,7 @@ public record Person(String name, int age) {
 - 레코드는 암묵적으로 final 클래스(상속불가)이고, abstract 선언 불가
 
 - 다른 클래스를 상속(extends) 받을 수 없음, 인터페이스 구현(implements)은 가능
+
+> **참조**<br>
+> [[Java] Record](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5Bjava%5D%20Record.md) <br>
+> [[Java] 자바의 레코드(Record)](https://scshim.tistory.com/372) <br>
