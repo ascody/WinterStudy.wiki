@@ -61,6 +61,8 @@ public class Member implements Serializable {
 }
 ```
 
+<br>
+
 ### 역직렬화(Deserialize)
 > 바이트로 변환된 데이터를 다시 객체로 변환하는 기술
 
@@ -93,6 +95,8 @@ public static void main(String[] args){
 }
 ```
 
+<br>
+
 ### serialVersionUID
 > Java 직렬화 및 역직렬화 할때 필요한 버전 정보
 
@@ -106,6 +110,7 @@ public static void main(String[] args){
 
 - **serialVersionUID 값은 직접 관리해주는 것이 좋음**
 
+<br>
 
 ### 직렬화를 사용하는 경우
 
@@ -121,7 +126,7 @@ public static void main(String[] args){
 
 > **참조**<br>
 > [[Java] 직렬화(Serialization)](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5BJava%5D%20%EC%A7%81%EB%A0%AC%ED%99%94(Serialization).md#java-%EC%A7%81%EB%A0%AC%ED%99%94serialization)<br>
-> []()<br>
-> []()<br>
-> []()<br>
-> []()
+> [자바 직렬화, 그것이 알고싶다. 훑어보기편](https://techblog.woowahan.com/2550/)<br>
+> [Java의 직렬화(Serialize)란?](https://go-coding.tistory.com/101)<br>
+> [Serialize란 무엇인가?](https://ahma.tistory.com/65)<br>
+> [Java 직렬화를 하는 이유가 무엇일까?](https://velog.io/@sa1341/Java-%EC%A7%81%EB%A0%AC%ED%99%94%EB%A5%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0%EA%B0%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C)
