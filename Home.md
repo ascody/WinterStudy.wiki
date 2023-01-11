@@ -58,3 +58,8 @@ reduce()
 collect()   
 (void) forEach()   
 (Long) count**
+
+> **참조**<br>
+> [JAVA Stream](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5Bjava%5D%20Stream.md)<br>
+> [Java - Stream 이란? (Stream과 Collection, Stream 각 연산)](https://galid1.tistory.com/674)<br>
+> [[모던자바인액션] 컬렉션과 스트림의 차이점(Stream vs Collection)](https://ssyoni.tistory.com/11)<br>
