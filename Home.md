@@ -1,65 +1,30 @@
-## JAVA Stream
+## Error & Exception
 
-### Stream API
-> 람다를 사용한 함수형 프로그래밍
-- 8버전 이상부터 지원함
+### 오류 (Error)
+> 시스템이 종료되어야 할 수준과 같이 수습할 수 없는 심각한 문제
 
-### Collection vs Stream
+ex) `StackOverflowError`, `OutOfMemoryError`
 
-#### Colection
-> 데이터의 집합, 그룹
-- 자료구조가 포함하는 모든 값을 메모리에 저장
-- 컬렉션의 모든 요소는 컬렉션에 추가하기 전에 계산되어야 함 (모든 값을 계산할 때까지 기다림)
+### 예외 (Exception)
+> 개발자가 구현한 로직에서 발생한 실수나 사용자의 영향에 의해 발생하는 문제
 
-#### Stream
-> 데이터 처리연산을 지원하도록 소스에서 추출된 연속된 요소
-- 고정된 자료구조 (요소 추가,제거 불가능)
-- 사용자가 요청하는 값만 스트림에서 추출 (필요할 때만 값을 계산)
-- 탐색된 소비된 스트림의 요소는 소비됨
+- 개발자가 미리 예측하여 방지할 수 있다.
 
-#### 외부 반복
-> for-each 등을 사용해서 직접 요소를 반복
-- 컬렉션은 외부 반복을 사용
-- 명시적으로 항목을 하나씩 처리
+ex) `NullPointerException`, `IllegalAccessException`
 
-#### 내부 반복
-> 반복을 자동으로 처리
-- 스트림은 내부 반복을 사용
-- 반복을 숨겨주는 연산 리스트가 정의되어 있어야 함
-- 반복을 숨겨주는 연산은 대부분 람다 표현식으로 인수를 받음
+<br>
 
-### Stream 연산
+![](https://madplay.github.io/img/post/2019-03-02-java-checked-unchecked-exceptions-1.png)
 
-#### Stream 중간 연산
+#### Checked Exception
+> RuntimeException을 상속하지 않는 예외
+- 컴파일 시점에서 체크
+- 발생하면 컴파일되지 않음 <br>-> 반드시 예외처리
+ex) `IOException`, `SQLException`
 
-> 파이프라이닝이 가능한 연산
+#### Unchecked Exception
+> RuntimeException을 상속받는 예외
+- 런타임 시점에서 체크
+- 예외 발생 시 롤백해야 함
+ex) `NullPointerException`, `IndexOutOfBoundException`
 
-- 스트림을 반환함
- 
-**filter(Predicate)   
-distinct()   
-limit(n)   
-skip(n)   
-map(Function)   
-flatMap()**
-
-#### Stream 최종 연산
-
-> 스트림을 닫는 연산
-
-- 최종값을 반환함
- 
-**(boolean) allMatch(Predicate)   
-(boolean) anyMatch(Predicate)   
-(boolean) noneMatch(Predicate)   
-(Optional) findAny()   
-(Optional) findFirst()   
-reduce()   
-collect()   
-(void) forEach()   
-(Long) count**
-
-> **참조**<br>
-> [JAVA Stream](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5Bjava%5D%20Stream.md)<br>
-> [Java - Stream 이란? (Stream과 Collection, Stream 각 연산)](https://galid1.tistory.com/674)<br>
-> [[모던자바인액션] 컬렉션과 스트림의 차이점(Stream vs Collection)](https://ssyoni.tistory.com/11)<br>
