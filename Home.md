@@ -76,9 +76,9 @@ public class Reentrancy {
     }
 }
 ```
-- 만약 자바의 고유 락이 재진입 가능하지 않다면 위 코드는 a 메서드 내부의 b를 호출하는 지점에서 데드락이 발생함
+- 만약 자바의 고유 락이 재진입 가능하지 않다면 위 코드는 a 메서드 내부의 b를 호출하는 지점에서 [데드락](https://chanhuiseok.github.io/posts/cs-2/)이 발생함
 
-### 구조적인 락(structured lock)
+### 구조적인 락 (structured lock)
 
 > 고유 락을 이용한 동기화
 
@@ -91,3 +91,24 @@ public class Reentrancy {
 - A 획득 -> B 획득 -> A 해제 -> B 해제는 불가능
 
 - 위 순서대로 락을 사용하려면 명시적인 락(ReentrantLock)을 사용해야함
+
+### 가시성 (Visibility)
+> 여러 Thread가 동시에 작동하였을 때, 한 Thread가 쓴 값을 다른 Thread가 볼 수 있는지, 없는지 여부
+
+- Structure Lock과 Reentrant Lock은 Visibility를 보장
+
+#### 가시성 문제
+
+> 한 스레드가 쓴 값을 다른 스레드가 볼 수 없을 때 발생하는 문제
+
+- 가시성을 보장해야 항상 업데이트된 값을 사용 가능
+
+- 원인
+  - 최적화를 위해 Compiler나 CPU에서 발생하는 코드 재배열
+  - CPU core의 cache 값이 Memory에 제때 쓰이지 않아 발생
+
+> **참조**<br>
+> [Java 고유 락 (Intrinsic Lock)](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5BJava%5D%20Intrinsic%20Lock.md)<br>
+> [<CS 지식> Java 고유락 (Intrinsic Lock)](https://velog.io/@kimmy/CS-%EC%A7%80%EC%8B%9D-Java-%EA%B3%A0%EC%9C%A0%EB%9D%BD-Intrinsic-Lock)<br>
+> [Java의 고유 락(intrinsic lock)에 대해](http://happinessoncode.com/2017/10/04/java-intrinsic-lock/)<br>
+> [함수, 서브루틴의 재진입성(Reentrant)이란? Thread-safe와 reentrancy](https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=complusblog&logNo=220985740336)
