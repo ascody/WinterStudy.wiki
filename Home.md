@@ -1,61 +1,127 @@
-<img src="https://i.ytimg.com/vi/VfTiLE3RZds/maxresdefault.jpg" width=70%>
+![](https://hazelcast.com/wp-content/uploads/2021/12/serialization-deserialization-diagram-800x318-1.png)
 
-## Composition
+## Serialize
 
-### 상속(Inheritance)
-> 다른 객체를 물려받아 그 객체의 요소를 사용하는 것
+### 직렬화(Serialize)
+> 자바 시스템 내부에서 사용되는 Object 또는 Data를 외부의 자바 시스템에서도 사용할 수 있도록 byte 형태로 데이터를 변환하는 기술
 
-- IS-A관계로 정의될 수 있으며, 부모클래스를 '확장'하는 개념이다.
+- 객체를 데이터스트림으로 만드는것
 
-- 상속(클래스→클래스)의 단점
+- JVM(Jaava Virtual Machine 이하 JVM)의 메모리에 상주(힙 또는 스택)되어 있는 객체 데이터를 바이트 형태로 변환
 
-  * 부모 객체의 수정이 자식 객체에게도 영향을 줌(캡슐화를 위반)
+#### 장점
 
-  * 부모 객체의 메소드에 설계가 영향을 받음(유연하지 못한 설계)
+- 객체 데이터를 그대로 영속화(persist)가 필요할 때 사용
 
-  * 다중상속 불가능함
+- 파일형태로 저장되어 네트워크를 통해 전송이 가능
 
-  * 오버라이드 시 부모 객체의 내부 구조를 알아야 함
+- 역직렬화 할 경우 기존 객체처럼 사용이 가능
 
-### 컴포지션(Composition, 조합)
-> 다른 객체의 인스턴스를 자신의 인스턴스 변수로 포함해서 메서드를 호출하는 기법
+#### 직렬화 대상
 
-- HAS-A 관계로 정의될 수 있으며, 기존 클래스가 새로운 클래스의 구성요소가 되는 것
+- `java.io.Serializable` 인터페이스를 상속받은 객체 
 
-- 상속의 단점을 해결함
+- Primitive 타입 데이터
 
-- 상속처럼 기존의 클래스를 확장(extend)하는 것이 아닌, 새로운 클래스를 생성하여 private 필드로 기존 클래스의 인스턴스를 참조하는 방식
+#### 직렬화 방법
 
-- 어떠한 생성 작업이 일어나더라도 기존의 클래스는 전혀 영향을 받지 않음
-
-- 예시 코드
+- `java.io.ObjectOutputStream` 를 사용하여 직렬화를 진행
 
 ```java
-public class ForwardingSet<E> implements Set<E> {
-    private final Set<E> set;
-    public ForwardingSet(Set<E> set) { this.set = set; }
-    public void clear() { set.clear(); }
-    public boolean isEmpty() { return set.isEmpbty(); }
-    public boolean add(E e) { return set.add(e); }
-    public boolean addAll(Collection<? extends E> c) { return set.addAll(c); }
-    // ... 생략
+public static void main(String[] args){
+    Member member = new Memer("김배민", "deliverykim@baemin.com", 25);
+    byte[] serializeMember;
+    try(ByeArrayOutputStream baos= new ByteArrayOutputStream()){
+        try(ObjectOutputStream oos= new ObjectOutputStream(baos)){
+            oos.writeObject(member);
+            // serializedMember -> 직렬화된 member 객체
+            serializedMember = baos.toByteArray();
+        }
+    }
+  //바이트 배열로 생성된 직렬화 데이터를 base64로 변환
+  System.out.println(Base64.getEncoder().encodeToString(serializedMember));
+}
+public class Member implements Serializable {
+    private String name;
+    private String email;
+    private int age;
+
+    public Member(String name, String email, int age) {
+        this.name = name;
+        this.email = email;
+        this.age = age;
+    }
+
+    // Getter 생략
+
+    @Override
+    public String toString() {
+        return String.format("Member", name, email, age);
+    }
 }
 ```
 
-### 컴포지션의 장점
+### 역직렬화(Deserialize)
+> 바이트로 변환된 데이터를 다시 객체로 변환하는 기술
 
-- 필요한 객체의 내부 구현을 이해할 필요 없음
+#### 역직렬화 조건
 
-- 캡슐화를 위반하지 않음
+- 직렬화 대상이 된 객체의 클래스가 클래스 패스에 존재해야하며 import 되어 있어야 함
 
-### 상속이 적절하게 사용되기 위한 조건
+- 자바 직렬화 대상 객체는 동일한 serialVersionUID 를 가지고 있어야 함 (자동으로 생성됨)
+```java
+private static final long serialVersionUID= 1L;
+```
 
-1. 확장을 고려하고 설계한 확실한 is - a 관계일 때
+#### 역직렬화 방법
 
-2. API에 아무런 결함이 없는 경우, 결함이 있다면 하위 클래스까지 전파돼도 괜찮은 경우
+- `java.io.ObjectInputStream` 를 사용하여 역직렬화를 진행
 
-> **참고**<br>
-> [[Java] 컴포지션(Composition)](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5BJava%5D%20%EC%BB%B4%ED%8F%AC%EC%A7%80%EC%85%98(Composition).md)<br>
-> [상속과 컴포지션](https://hpotter1993.tistory.com/36)<br>
-> [컴포지션(Composition)](https://resucito.tistory.com/11)<br>
-> [상속보다는 조합(Composition)을 사용하자.](https://tecoble.techcourse.co.kr/post/2020-05-18-inheritance-vs-composition/)
+```java
+public static void main(String[] args){
+  //직렬화 예제에서 생성된 base64 데이터
+  String base64Member="...생략";
+  byte[] serializedMember = Base64.getDecoder().decode(base64Member);
+  try(ByteArrayInputStream bais = new ByteArrayInputStream(serializedMember)){
+    try(ObjecInputStream ois = new ObjectInputStream(bais)){
+      //역직렬화된 member객체를 읽어온다.
+      Object objectMember = ois.readObject();
+      Member member = (Member)objectMember;
+      System.out.println(member);
+    }
+  }
+}
+```
+
+### serialVersionUID
+> Java 직렬화 및 역직렬화 할때 필요한 버전 정보
+
+- 호환 가능한 클래스는 serialVersionUID 값이 고정
+
+- serialVersionUID가 선언되어 있지 않으면 클래스의 기본 해쉬값을 사용
+
+- **변경에 취약한 클래스가 변경되면 역직렬화 시에 예외가 발생할 수 있음**
+
+- 기존의 직렬화된 객체의 멤버 변수의 타입이 바뀐다면 마찬가지로 `java.io.InvalidClassException` 예외가 발생
+
+- **serialVersionUID 값은 직접 관리해주는 것이 좋음**
+
+
+### 직렬화를 사용하는 경우
+
+- 서블릿 세션 (Servlet Session)
+> 웹 서버에서 파일로 저장하거나 세션 클러스터링, DB를 저장하는 옵션을 선택하는 경우
+
+- 캐시 (Cache)
+> 저장소를 이용해서 데이터 객체를 저장한 후 동일한 요청이 오면 DB를 다시 요청하는 것이 아니라 저장된 객체를 찾아서 응답하게 함
+
+- [자바 RMI(Remote Method Invocation)](https://docs.oracle.com/javase/tutorial/rmi/index.html)
+> 원격 시스템 간의 메시지 교환에서 시스템의 메서드를 호출 시에 전달하는 메시지(보통 객체)를 자동으로 직렬화
+
+
+> **참조**<br>
+> [[Java] 직렬화(Serialization)](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5BJava%5D%20%EC%A7%81%EB%A0%AC%ED%99%94(Serialization).md#java-%EC%A7%81%EB%A0%AC%ED%99%94serialization)<br>
+> []()<br>
+> []()<br>
+> []()<br>
+> []()
