@@ -1,3 +1,5 @@
+<img src="https://i.ytimg.com/vi/VfTiLE3RZds/maxresdefault.jpg" width=70%>
+
 ## Composition
 
 ### 상속(Inheritance)
