@@ -27,3 +27,34 @@
 - 스트림은 내부 반복을 사용
 - 반복을 숨겨주는 연산 리스트가 정의되어 있어야 함
 - 반복을 숨겨주는 연산은 대부분 람다 표현식으로 인수를 받음
+
+### Stream 연산
+
+#### Stream 중간 연산
+
+> 파이프라이닝이 가능한 연산
+
+- 스트림을 반환함
+ 
+**filter(Predicate)   
+distinct()   
+limit(n)   
+skip(n)   
+map(Function)   
+flatMap()**
+
+#### Stream 최종 연산
+
+> 스트림을 닫는 연산
+
+- 최종값을 반환함
+ 
+**(boolean) allMatch(Predicate)   
+(boolean) anyMatch(Predicate)   
+(boolean) noneMatch(Predicate)   
+(Optional) findAny()   
+(Optional) findFirst()   
+reduce()   
+collect()   
+(void) forEach()   
+(Long) count**
