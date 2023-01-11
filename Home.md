@@ -101,3 +101,6 @@ public synchronized void minusMoney(int minus){    // 출금
     System.out.println("출금 완료");
 }
 ```
+
+> **참조**<br>
+> &nbsp;&nbsp;&nbsp;[Java에서의 Thread](https://github.com/gyoogle/tech-interview-for-developer/blob/master/Language/%5Bjava%5D%20Java%EC%97%90%EC%84%9C%EC%9D%98%20Thread.md)
