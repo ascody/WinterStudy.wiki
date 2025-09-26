@@ -1,0 +1,1 @@
+참고자료: [문항반응이론(IRT) 기초](https://testney.com/blog/%EB%AC%B8%ED%95%AD%EB%B0%98%EC%9D%91%EC%9D%B4%EB%A1%A0irt-%EA%B8%B0%EC%B4%88/)
